@@ -24,7 +24,7 @@ In this guide, we assume using a locally packaged Policy Decision Point (PDP) so
 
 ## Pre-Requirements
 
-The PDP service is a Platform-wide component that allows the Authorization Server to perform policy-based access control over Platform Resources, and allows Resource Owners, and Resource Servers to register and protect their Platform resources (endpoints, operations, offerings...).
+The PDP service is a Platform-wide component that allows the Authorization Server to perform policy-based access control over Platform Resources, and allows Resource Owners, and Resource Servers to assign access polices to protect their Platform resources (endpoints, operations, offerings...).
 
 The PDP is a self-standing XACML compliant service, but it is possible to provide configuration parameters pointing it towards:
 
