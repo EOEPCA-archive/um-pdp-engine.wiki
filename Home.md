@@ -18,7 +18,7 @@ You can either
 
 or
 
-🚢 Use the [latest release version](https://github.com/EOEPCA/um-pdp-engine/releases) available on Docker Hub as [eoepca/um-pdp-engine:latest](https://hub.docker.com/r/eoepca/um-user-profile)
+🚢 Use the [latest release version](https://github.com/EOEPCA/um-pdp-engine/releases) available on Docker Hub as [eoepca/um-pdp-engine:latest](https://hub.docker.com/r/eoepca/um-pdp-engine)
 
 In this guide, we assume using a locally packaged Policy Decision Point (PDP) so we will refer to `um-pdp-engine:latest` as the docker image. Please substitute with your image tag.
 
