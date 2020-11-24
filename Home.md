@@ -5,6 +5,7 @@
 * ⏬ [Policy Management](Policy-Management)
 * ⏬ [Policy Language](Policy-Language)
 * ⏬ [Policy Checks](Policy-Checks)
+* ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
 
 # PDP Preparation
 
