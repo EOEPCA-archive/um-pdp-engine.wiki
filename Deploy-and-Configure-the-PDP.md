@@ -1,7 +1,7 @@
 In order to initialize a local PDP instance, it will be necessary to:
 * Pre-configure the PDP
 * Build the PDP Docker Image
-* Run the PDP Docker Image
+* Select a method for the deployment
 
 ## Configuration
 
@@ -18,7 +18,8 @@ The parameters that are accepted, and their meaning, are as follows:
 - **client_id**: string indicating a client_id for an already registered and configured client. **This parameter is optional**. When not supplied, the PEP will generate a new client for itself and store it in this key inside the JSON.
 - **client_secret**: string indicating the client secret for the client_id. **This parameter is optional**. When not supplied, the PEP will generate a new client for itself and store it in this key inside the JSON.
 
-## Usage & functionality
+## Deployment using Docker
+### Usage & functionality
 
 For simplicity, docker is the best approach to run. First build the image (make sure you are in the folder where Dockerfile is):
 
@@ -48,3 +49,22 @@ If this is running in a development environment without proper DNS setup, add th
 ```sh
 --add-host <auth-server-dns>:<your-ip>
 ```
+
+## Deployment using Helm Charts
+
+### Pre-requisites
+
+Installed Helm v2 ([Official installation guide](https://v2.helm.sh/docs/using_helm/))
+
+Installed Minikube (Can be achieved by following the instructions in the main [EOEPCA Repository](https://github.com/EOEPCA/eoepca))
+
+### Configuration
+
+The global values used in the definition of the charts can be modified in the values.yaml of the parent chart (Same values as above)
+
+### Installation
+
+In order to deploy this repository with Helm Charts is needed to navigate to the ```/charts``` path within the repo.
+Run the following command specifying the name of the release:
+
+```sudo helm install --name myRelease ./pdp-engine/```
