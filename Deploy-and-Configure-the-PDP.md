@@ -60,7 +60,7 @@ Installed Minikube (Can be achieved by following the instructions in the main [E
 
 ### Configuration
 
-The global values used in the definition of the charts can be modified in the values.yaml of the parent chart (Same values as above)
+The global values used in the definition of the charts can be modified in the [values.yaml](https://github.com/EOEPCA/um-pdp-engine/blob/develop/charts/pdp-engine/values.yaml) of the chart definition.
 
 ### Installation
 
