@@ -27,13 +27,13 @@ kubectl exec -it <pod_name> management_tools list --all
 docker exec -it <container_name> management_tools list --all
 ```
 
-
+## Management through API
 
 Policies can be managed, at this time, via two endpoints:
 1. <um-pdp-engine>/policy
 2. <um-pdp-engine>/<policy_id or ObjectId(policy_id)>
 
-## <um-pdp-engine>/policy
+### <um-pdp-engine>/policy
 
 Register Policy (PUT/POST):
 
@@ -41,7 +41,7 @@ Register Policy (PUT/POST):
 
 This will return te policy_id for the policy just created (i.e: 5f32f236ea1bacfddd396e97)
 
-## <um-pdp-engine>/<policy_id or ObjectId(policy_id)>
+### <um-pdp-engine>/<policy_id or ObjectId(policy_id)>
 
 * Update Policy (PUT/POST):
 
