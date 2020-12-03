@@ -1,3 +1,34 @@
+## Management Scripts
+
+Operators and Administrators of PDP Instances can utilize helper tools available in PDP containers since release 0.3. This can be achieved by attaching to the PDP container (or pod if using Kubernetes) and using the following command:
+
+```text
+usage: management_tools [-h] [-u USER] [-r RESOURCE] [-p POLICY] [-a] action
+
+Operational management of policies.
+
+positional arguments:
+  action                Operation to perform: list/remove
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -u USER, --user USER  Filter action by user ID
+  -r RESOURCE, --resource RESOURCE
+                        Filter action by resource ID
+  -p POLICY, --policy POLICY
+                        Filter action by Policy ID
+  -a, --all             Apply action to all policies.
+```
+
+Examples of use are
+
+```
+kubectl exec -it <pod_name> management_tools list --all
+docker exec -it <container_name> management_tools list --all
+```
+
+
+
 Policies can be managed, at this time, via two endpoints:
 1. <um-pdp-engine>/policy
 2. <um-pdp-engine>/<policy_id or ObjectId(policy_id)>
