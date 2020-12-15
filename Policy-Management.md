@@ -23,7 +23,7 @@ optional arguments:
 Examples of use are
 
 ```
-kubectl exec -it <pod_name> management_tools list --all
+kubectl exec <pod_name> -c pdp-engine -- management_tools list --all
 docker exec -it <container_name> management_tools list --all
 ```
 
