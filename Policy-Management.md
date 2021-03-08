@@ -1,3 +1,10 @@
+* ▶️ [Getting Started](Home)
+* ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
+* ⏬ [Policy Management](Policy-Management)
+* ⏬ [Policy Language](Policy-Language)
+* ⏬ [Policy Checks](Policy-Checks)
+* ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
+
 ## Management Scripts
 
 Operators and Administrators of PDP Instances can utilize helper tools available in PDP containers since release 0.3. This can be achieved by attaching to the PDP container (or pod if using Kubernetes) and using the following command:
