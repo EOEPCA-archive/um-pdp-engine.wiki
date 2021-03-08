@@ -1,5 +1,5 @@
-* ▶️ [Getting Started](Home)
-* ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
+* ⏬ [Getting Started](Home)
+* ▶️ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
 * ⏬ [Policy Management](Policy-Management)
 * ⏬ [Policy Language](Policy-Language)
 * ⏬ [Policy Checks](Policy-Checks)
