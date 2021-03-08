@@ -1,3 +1,10 @@
+* ▶️ [Getting Started](Home)
+* ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
+* ⏬ [Policy Management](Policy-Management)
+* ⏬ [Policy Language](Policy-Language)
+* ⏬ [Policy Checks](Policy-Checks)
+* ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
+
 Each policy is XACML document that follows a specific template. The fields for this template are:
 
 |Field|Type|Detail|
