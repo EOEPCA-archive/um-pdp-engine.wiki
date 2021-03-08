@@ -1,8 +1,8 @@
-* ▶️ [Getting Started](Home)
+* ⏬ [Getting Started](Home)
 * ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
 * ⏬ [Policy Management](Policy-Management)
 * ⏬ [Policy Language](Policy-Language)
-* ⏬ [Policy Checks](Policy-Checks)
+* ▶️ [Policy Checks](Policy-Checks)
 * ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
 
 When launched, the PDP will answer to all requests that start with the configured path.
