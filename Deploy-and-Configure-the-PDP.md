@@ -1,3 +1,10 @@
+* ▶️ [Getting Started](Home)
+* ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
+* ⏬ [Policy Management](Policy-Management)
+* ⏬ [Policy Language](Policy-Language)
+* ⏬ [Policy Checks](Policy-Checks)
+* ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
+
 In order to initialize a local PDP instance, it will be necessary to:
 * Pre-configure the PDP
 * Build the PDP Docker Image
