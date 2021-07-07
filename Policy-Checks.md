@@ -10,7 +10,7 @@ When launched, the PDP will answer to all requests that start with the configure
 The requests should be accompained by an "Authorization: Bearer <valid_RPT>" for all endpoints except for the /validate
 
 Examples, given the example values of:
-- path configured: "/pdp"
+- Ingress path configured by default in Helm deployment: "/pdp"
 - PDP is at pdp.domain.com/policy
 - For Validate policies : "/policy/validate"
 
@@ -28,3 +28,5 @@ Examples, given the example values of:
 The API will expose an endpoint to interact with the policies.
 The main endpoints for the policy operations exposed by the API are now secured with OAuth/OIDC, it would accept both OAuth access_token and JWT id_token in order to authorize the user and both are expected on the header.
 This check will retrieve the UUID for the user and insert it on the data model of the policy storage, so when any call is made against a policy, the API will double check if the UUID of the requester matches the one associated to the policy in order to operate against it.
+
+In case of the default resources registered by the PEP the ownership check wont be used and instead the policy check will look if the user has operator grant by querying the user info endpoint for the isOperator custom attribute.
