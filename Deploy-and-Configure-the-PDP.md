@@ -46,6 +46,12 @@ If by any reason you are unable to bind port 5566, you can use a different one:
 docker run -p <desired-port>:5566 -d um-pdp-engine
 ```
 
+As the pdp engine runs aside with a MongoDB service as sidecar in a kubernetes context, a service of the database has to be up before the pdp launches. For that you can run the following command:
+
+```sh
+sudo docker run -p 27017:27017 -d mongo
+```
+
 If this is running in a development environment without proper DNS setup, add the following to your docker run command:
 ```sh
 --add-host <auth-server-dns>:<your-ip>
