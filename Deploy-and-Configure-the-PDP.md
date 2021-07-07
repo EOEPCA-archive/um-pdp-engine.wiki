@@ -82,3 +82,6 @@ In order to deploy this repository with Helm Charts is needed to navigate to the
 Run the following command specifying the name of the release:
 
 ```sudo helm install --name myRelease ./pdp-engine/```
+
+
+> ⏭️ Next step: [Integration Guide](Integration-Guide)
