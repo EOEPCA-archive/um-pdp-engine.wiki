@@ -10,8 +10,6 @@ The Policy Decision Point also exposes a Swagger UI solution to display the afor
 
 This endpoint is available on: `http://<host>:<PDP NodePort>/swagger-ui/`
 
-By default, the `PDP NodePort` is set to `31708` when deploying the Policy Decision Point solution.
-
 ## Developer Notes
 For this purpose, an existing python library in PyPI was used, [flask-swagger-ui](https://pypi.org/project/flask-swagger-ui/).
 
