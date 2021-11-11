@@ -31,3 +31,7 @@ The main endpoints for the policy operations exposed by the API are now secured 
 This check will retrieve the UUID for the user and insert it on the data model of the policy storage, so when any call is made against a policy, the API will double check if the UUID of the requester matches the one associated to the policy in order to operate against it.
 
 In case of the default resources registered by the PEP the ownership check wont be used and instead the policy check will look if the user has operator grant by querying the user info endpoint for the isOperator custom attribute.
+
+
+
+> ⏭️ Next step: [Policy Decision Point API](Policy-Decision-Point-API)
