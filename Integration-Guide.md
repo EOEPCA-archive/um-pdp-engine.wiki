@@ -118,3 +118,8 @@ curl -k -v -XPOST 'http://<DOMAIN>/policy/5f32f236ea1bacfddd396e97' -H 'Content-
 ```shell script
 curl -k -v -XDELETE 'http://<DOMAIN>/policy/5f32f236ea1bacfddd396e97' -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>'
 ```
+
+
+
+
+> ⏭️ Next step: [Policy Management](Policy-Management)
