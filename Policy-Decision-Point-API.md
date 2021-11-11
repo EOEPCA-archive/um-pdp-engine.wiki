@@ -1,10 +1,11 @@
 * ⏬ [Getting Started](Home)
 * ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
+* ⏬ [Chart Configuration](Chart-Configuration)
 * ⏬ [Integration Guide](Integration-Guide)
 * ⏬ [Policy Management](Policy-Management)
 * ⏬ [Policy Language](Policy-Language)
 * ⏬ [Policy Checks](Policy-Checks)
-* ▶️ [Policy Decision Endpoint API](Policy-Decision-Point-API)
+* ▶️ [Policy Decision Endpoint API (this page)](Policy-Decision-Point-API)
 
 The Policy Decision Point also exposes a Swagger UI solution to display the aforementioned policy endpoints.
 
