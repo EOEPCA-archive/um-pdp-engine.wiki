@@ -1,3 +1,12 @@
+* ⏬ [Getting Started](Home)
+* ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
+* ⏬ [Chart Configuration (this page)](Chart-Configuration)
+* ⏬ [Integration Guide](Integration-Guide)
+* ⏬ [Policy Management](Policy-Management)
+* ⏬ [Policy Language](Policy-Language)
+* ⏬ [Policy Checks](Policy-Checks)
+* ▶️ [Policy Decision Endpoint API](Policy-Decision-Point-API)
+
 # HELM Chart for Policy Decision Point (PDP)
 
 ## Prerequisites
