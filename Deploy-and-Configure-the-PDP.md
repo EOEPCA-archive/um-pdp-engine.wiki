@@ -84,4 +84,4 @@ Run the following command specifying the name of the release:
 ```sudo helm install --name myRelease ./pdp-engine/```
 
 
-> ⏭️ Next step: [Integration Guide](Integration-Guide)
+> ⏭️ Next step: [Chart Configuration](Chart-Configuration)
