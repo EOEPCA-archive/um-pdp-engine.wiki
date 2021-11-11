@@ -2,6 +2,7 @@
 
 * ▶️ [Getting Started (this page)](#pdp-getting-started)
 * ⏬ [Deploy and Configure the Policy Decision Point](Deploy-And-Configure-the-PDP)
+* ⏬ [Chart Configuration](Chart-Configuration)
 * ⏬ [Integration Guide](Integration-Guide)
 * ⏬ [Policy Management](Policy-Management)
 * ⏬ [Policy Language](Policy-Language)
