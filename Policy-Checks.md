@@ -25,6 +25,23 @@ Examples, given the example values of:
 | RPT/OAuth token + Policy information as data | pdp.domain.com/policy/<policy_id or ObjectId(policy_id)> | Performs the operations of Get/Update/Delete policy  | Get: Return the policy Update: "updated" or "no changes made"  Delete: 204 if exists|
 | No RPT/OAuth token + Policy information as data | pdp.domain.com/policy/<policy_id or ObjectId(policy_id)> | Performs the operations of Get/Update/Delete policy | 401 |
 
+
+
+## *Validate Endpoint* (GET): /policy/validate
+
+* Parameters:
+>* headers: The response will be a json format so the Content-Type must be set to application/json
+
+* Response:
+>* 200: Returns a decision whether the data sent matches the requirements. Possible values "Permit" or "Deny"
+
+* Example:
+
+```shell script
+curl -XGET 'http://<HOSTNAME>/policy/validate' -H 'Content-Type: application/json' -d '{"Request": {"AccessSubject": [{"Attribute": [{"AttributeId": "user_name","Value": "<USER_NAME>","DataType": "string","IncludeInResult":"True"}]}],"Action": [{"Attribute": [{"AttributeId": "action-id","Value": "get"}]}],"Resource": [{"Attribute": [{"AttributeId": "resource-id","Value": "<RESOURCE_ID>","DataType": "string","IncludeInResult":"True"}]}]}}'
+
+```
+
 ## Developer documentation
 The API will expose an endpoint to interact with the policies.
 The main endpoints for the policy operations exposed by the API are now secured with OAuth/OIDC, it would accept both OAuth access_token and JWT id_token in order to authorize the user and both are expected on the header.
