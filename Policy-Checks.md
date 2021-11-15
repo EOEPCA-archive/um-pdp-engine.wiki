@@ -31,6 +31,7 @@ Examples, given the example values of:
 
 * Parameters:
 >* headers: The response will be a json format so the Content-Type must be set to application/json
+>* data: The data will be a json format
 
 * Response:
 >* 200: Returns a decision whether the data sent matches the requirements. Possible values "Permit" or "Deny"
