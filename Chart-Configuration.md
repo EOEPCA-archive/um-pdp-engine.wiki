@@ -49,10 +49,6 @@ NAME                                    DESIRED   CURRENT   READY   AGE
 replicaset.apps/pdp-engine-7dcb846c9f   1         1         1       2d20h
 ```
 
-## Connecting to the PDP
-
-1. Follow the documentation of the PDP Repository in GitHub: [Wiki Policy-Decision-Point](https://github.com/EOEPCA/um-pdp-engine/wiki).
-
 ## Values
 
 The configuration parameters in this section control the  endpoints for poicy registration and validation utilized by the PDP instance.
