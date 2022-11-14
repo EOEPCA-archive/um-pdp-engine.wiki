@@ -4,7 +4,7 @@
 * ⏬ [Integration Guide](Integration-Guide)
 * ⏬ [Policy Management](Policy-Management)
 * ⏬ [Policy Language (this page)](Policy-Language)
-* ▶️ [Terms and Conditions API (this page)](Terms-Conditions)
+* ▶️ [Terms and Conditions API (this page)](Terms-and-Conditions-API)
 * ⏬ [Policy Checks](Policy-Checks)
 * ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
 
