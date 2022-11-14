@@ -3,190 +3,108 @@
 * ⏬ [Chart Configuration](Chart-Configuration)
 * ⏬ [Integration Guide](Integration-Guide)
 * ⏬ [Policy Management](Policy-Management)
-* ⏬ [Policy Language (this page)](Policy-Language)
+* ⏬ [Policy Language](Policy-Language)
 * ▶️ [Terms and Conditions API (this page)](Terms-and-Conditions-API)
 * ⏬ [Policy Checks](Policy-Checks)
 * ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
 
 
-
-
-
-
-
-
-
-
-
-
-The following Wiki page serves as an Integration Guide for Client Applications willing to utilize the policy protection platform for the policy decision point.
+The following Wiki page serves as an Integration Guide for Client Applications willing to utilize the policy protection platform for the policy decision point. In particular the usage of Terms and Conditions as an optional security feature.
 
 ## Concepts and Approach
 
-All endpoints described in this Integration Guide can be found in the following available discovery documents:
+As a Resource Owner there is a need to apply Terms & Conditions to resources that must be accepted before a user is granted access. This will allow services to provide their own terms and conditions for the application usage.
 
-* OIDC Endpoints
-```shell script
-https://<HOSTNAME>/.well-known/openid-configuration
-```
-* UMA Endpoints: 
-```shell script
-https://<HOSTNAME>/.well-known/uma2-configuration
-```
-
-## Policy Operations Endpoint
+## T&C Endpoint
 
 In order to interact with policy operations for the PDP, it is mandatory to pass an Authenticated user to it by giving an ID_TOKEN.
 The endponint will receive any REST request in order to insert, delete, update and fetch policies and some mandatory parameters such as:
 
 
-### *Policies Endpoint*/policy
+### *Terms Endpoint*/terms/
 
-#### *Policies Endpoint* (GET): /policy
+#### *Policies Endpoint* (GET): /terms/
 
 * Parameters:
 >* headers: The response will be a json format so the Content-Type must be set to application/json and the Authorization must include an ID_TOKEN from the user
 
 * Response:
->* 200: lists all policies filtered by ownership ID. Ownership ID is extracted from the OpenID Connect Token.
+>* 200: lists all T&C stored in the database
 
 * Example:
 
 ```shell script
-curl -XGET https://<HOSTNAME>/policy -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>'
+curl -XGET https://<HOSTNAME>/terms/ -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>'
 ```
 
-#### *Policies Endpoint* (POST): /policy
+#### *Terms Endpoint* (POST): /terms/
 
 * Parameters:
->* payload: JSON format with policy configuration as defined in [Policy Language](Policy-Language)
+>* payload: JSON format with T&C
 >* headers: The response will be a json format so the Content-Type must be set to application/json and the Authorization must include an ID_TOKEN from the user
 
 * Response:
->* 200: JSON format with policy data
+>* 200: JSON format with terms data
 >* 401: Unauthorized
 >* 404: Not found
 
 * Example:
 
 ```shell script
-curl -k -v -XPOST 'http://<DOMAIN>/policy/' -H 'Content-Type: application/json, Authorization: Bearer <OAuth access_token or JWT id_token>' -d '{"name":"NewPolicy","description":"Description for this new policy","config":{"resource_id":"6666666","action":"view","rules":[{"AND":[{"EQUAL":{"userName":"admin"}}]}]},"scopes":["oidc"]}'
+curl -k -v -XPOST 'http://<DOMAIN>/terms/' -H 'Content-Type: application/json, Authorization: Bearer <OAuth access_token or JWT id_token>' -d '{"terms_id": "<some-id-for-this-term-and-condition>","terms_description": "<some-term-and-condition-description>"}'
 ```
 
+### *Terms Endpoint*/terms/<term_id>
 
-
-### *Policies Endpoint*/policy/<policy_id>
-
-#### *Policies Endpoint* (GET): /policy/<policy_id>
+#### *Terms Endpoint* (GET): /terms/<term_id>
 
 * Parameters:
 >* headers: The response will be a json format so the Content-Type must be set to application/json and the Authorization must include an ID_TOKEN from the user
 
 * Response:
 >* 200: JSON format of the policy asked
->* 404: Policy not found
+>* 404: Term not found
 
 * Example:
 
-Get by policy id:
+Get by term id:
 ```shell script
-curl -k -v -XGET 'http://<DOMAIN>/policy/5f32f236ea1bacfddd396e97' -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>'
-```
-Get by corresponding resource id:
-```shell script
-curl -k -v -XGET 'http://<DOMAIN>/policy/5f339a1e8e8f28850cb2e6e7' -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>' -d '{"resource_id": "6666666"'
+curl -k -v -XGET 'http://<DOMAIN>/terms/5f32f236ea1bacfddd396e97' -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>'
 ```
 
-#### *Policies Endpoint* (PUT): /policies/<policy_id>
-The policy specified will be updated with the content within the payload
+#### *Terms Endpoint* (PUT): /terms/<term_id>
+The term specified will be updated with the content within the payload
 
 * Parameters:
 >* payload: JSON format with policy content
 >* headers: The response will be a json format so the Content-Type must be set to application/json and the Authorization must include an ID_TOKEN from the user
 
 * Response:
->* 200: JSON format with policy data
+>* 200: JSON format with terms data
 >* 401: Unauthorized
 >* 404: Not found
 
 * Example:
 
 ```shell script
-curl -k -v -XPOST 'http://<DOMAIN>/policy/5f32f236ea1bacfddd396e97' -H 'Content-Type: application/json, Authorization: Bearer <OAuth access_token or JWT id_token>' -d '{"name":"NewPolicyChanged","description":"Description for this new policy changed","config":{"resource_id":"6666666","action":"view","rules":[{"AND":[{"EQUAL":{"userName":"admin"}}]}]},"scopes":["Authorized"]}'
+curl -k -v -XPOST 'http://<DOMAIN>/terms/5f32f236ea1bacfddd396e97' -H 'Content-Type: application/json, Authorization: Bearer <OAuth access_token or JWT id_token>' -d '{"terms_id": "<some-id-for-this-term-and-condition>","terms_description": "<some-term-and-condition-description>"}'
 ```
 
-#### *Policies Endpoint* (DELETE): /policies/<policy_id>
+#### *Terms Endpoint* (DELETE): /terms/<term_id>
 
 * Parameters:
 >* headers: The response will be a json format so the Content-Type must be set to application/json and the Authorization must include an ID_TOKEN from the user
 
 * Response:
->* 200: Policy deleted
+>* 200: Term deleted
 >* 401: Unauthorized
 >* 404: Not found
 
 * Example:
 
 ```shell script
-curl -k -v -XDELETE 'http://<DOMAIN>/policy/5f32f236ea1bacfddd396e97' -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>'
+curl -k -v -XDELETE 'http://<DOMAIN>/terms/5f32f236ea1bacfddd396e97' -H 'Content-Type: application/json, Authorization: Bearer <ID_TOKEN>'
 ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-GET|POST|PUT /terms/
-GET: returns all terms & conditions (if any)
-POST/PUT: Insert (or update if terms_id already exists) a term & condition, expects a json BODY like so:
-{
-    "terms_id": "<some-id-for-this-term-and-condition>",
-    "terms_description": "<some-term-and-condition-description>"
-}
-
-GET|POST|PUT|DELETE /terms/<terms_id>
-<terms_id> in this case is an ObjectID of a given term (that gets returned when a term and condition is created).
-GET: Returns the term and condition
-POST/PUT: Updates the term and condition, also expects a JSON body same as in /terms (see above)
-DELETE: Deletes the term and condition
-
-
-
-
-
-
-
-
-
-
-```python
-{
-  "name": "My Beautiful Policy",
-  "description": "This is an ownership enforcement policy",
-  "config": {
-    "resource_id": "d290f1ee-6c54-4b01-90e6-288571188183",
-    "action": "view",
-    "rules": [
-      { "AND": [ {"EQUAL": {"user_name" : user_name } }] }
-    ]
-  },
-  "scopes": [
-    "public",
-    "myOtherAttr"
-  ]
-}
-```
-
 
 
 > ⏭️ Next step: [Policy Checks](Policy-Checks)
