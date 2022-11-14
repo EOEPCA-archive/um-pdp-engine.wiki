@@ -21,7 +21,7 @@ In order to interact with policy operations for the PDP, it is mandatory to pass
 The endponint will receive any REST request in order to insert, delete, update and fetch policies and some mandatory parameters such as:
 
 
-### *Terms Endpoint*/terms/
+### *Terms Endpoint*  /terms/
 
 #### *Policies Endpoint* (GET): /terms/
 
@@ -54,7 +54,7 @@ curl -XGET https://<HOSTNAME>/terms/ -H 'Content-Type: application/json, Authori
 curl -k -v -XPOST 'http://<DOMAIN>/terms/' -H 'Content-Type: application/json, Authorization: Bearer <OAuth access_token or JWT id_token>' -d '{"terms_id": "<some-id-for-this-term-and-condition>","terms_description": "<some-term-and-condition-description>"}'
 ```
 
-### *Terms Endpoint*/terms/<term_id>
+### *Terms Endpoint*  /terms/<term_id>
 
 #### *Terms Endpoint* (GET): /terms/<term_id>
 
