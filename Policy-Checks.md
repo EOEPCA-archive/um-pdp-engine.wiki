@@ -43,6 +43,9 @@ Examples, given the example values of:
 curl -XGET 'http://<HOSTNAME>/policy/validate' -H 'Content-Type: application/json' -d '{"Request": {"AccessSubject": [{"Attribute": [{"AttributeId": "user_name","Value": "<USER_NAME>","DataType": "string","IncludeInResult":"True"}]}],"Action": [{"Attribute": [{"AttributeId": "action-id","Value": "get"}]}],"Resource": [{"Attribute": [{"AttributeId": "resource-id","Value": "<RESOURCE_ID>","DataType": "string","IncludeInResult":"True"}]}]}}'
 
 ```
+## Terms and Conditions
+
+The default validation endpoint will check the T&C attached to the resources policies to ensure that only granted access users can access it.
 
 ## Developer documentation
 The API will expose an endpoint to interact with the policies.
