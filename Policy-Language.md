@@ -4,6 +4,7 @@
 * ⏬ [Integration Guide](Integration-Guide)
 * ⏬ [Policy Management](Policy-Management)
 * ▶️ [Policy Language (this page)](Policy-Language)
+* ⏬ [Terms and Conditions API](Terms-and-Conditions-API)
 * ⏬ [Policy Checks](Policy-Checks)
 * ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
 
@@ -57,4 +58,4 @@ And here is an example of a complete policy, using the above policy configuratio
 
 
 
-> ⏭️ Next step: [Policy Checks](Policy-Checks)
+> ⏭️ Next step: [Terms and Conditions API](Terms-and-Conditions-API)
