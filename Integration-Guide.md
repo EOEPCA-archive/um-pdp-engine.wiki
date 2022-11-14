@@ -29,7 +29,7 @@ In order to interact with policy operations for the PDP, it is mandatory to pass
 The endponint will receive any REST request in order to insert, delete, update and fetch policies and some mandatory parameters such as:
 
 
-### *Policies Endpoint*  </policy>
+### *Policies Endpoint*  /policy
 
 #### *Policies Endpoint* (GET): /policy
 
@@ -64,7 +64,7 @@ curl -k -v -XPOST 'http://<DOMAIN>/policy/' -H 'Content-Type: application/json, 
 
 
 
-### *Policies Endpoint*/policy/<policy_id>
+### *Policies Endpoint*  /policy/<policy_id>
 
 #### *Policies Endpoint* (GET): /policy/<policy_id>
 
