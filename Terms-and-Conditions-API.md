@@ -8,35 +8,30 @@
 * ⏬ [Policy Checks](Policy-Checks)
 * ⏬ [Policy Decision Endpoint API](Policy-Decision-Point-API)
 
-Each policy is XACML document that follows a specific template. The fields for this template are:
 
-|Field|Type|Detail|
-|-----|----|------|
-|name|String|Name of the policy|
-|description|String|Short description of policy aim|
-|config|JSON Object|Policy configuration object|
-|scopes|String List|Authentication Service scopes to associate with this policy|
 
-The "config" value is a JSON object that follows the following format:
-
-|Field|Type|Detail|
-|-----|----|------|
-|resource_id|String|Unique Identification of the resource associated with this policy|
-|action|String|Action that this policy allows|
-|rules|JSON Object|Applied rules to this policy|
-
-Here is an example of the rules JSON object, where a passed user_name must be equal to the user_name registered with this resource:
-```python
+GET|POST|PUT /terms/
+GET: returns all terms & conditions (if any)
+POST/PUT: Insert (or update if terms_id already exists) a term & condition, expects a json BODY like so:
 {
- "AND": [ {
-           "EQUAL": {
-                     "user_name" : user_name
-                    }
-          }
-        ]
+    "terms_id": "<some-id-for-this-term-and-condition>",
+    "terms_description": "<some-term-and-condition-description>"
 }
-```
-And here is an example of a complete policy, using the above policy configuration:
+
+GET|POST|PUT|DELETE /terms/<terms_id>
+<terms_id> in this case is an ObjectID of a given term (that gets returned when a term and condition is created).
+GET: Returns the term and condition
+POST/PUT: Updates the term and condition, also expects a JSON body same as in /terms (see above)
+DELETE: Deletes the term and condition
+
+
+
+
+
+
+
+
+
 
 ```python
 {
